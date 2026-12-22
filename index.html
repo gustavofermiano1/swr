@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CNH Supplier Portal — Warranty Module Training</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cnh-red: #b91c1c;
+      --cnh-red-dark: #991b1b;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #eef1f4;
+      color: #1f2937;
+    }
+    .cnh-wordmark {
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.09em;
+    }
+    .portal-accordion-header {
+      background-color: #e5e7eb;
+      border: 1px solid #d1d5db;
+    }
+    .portal-btn-red {
+      background-color: #b91c1c;
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .portal-btn-red:hover:not(:disabled) {
+      background-color: #991b1b;
+    }
+    .portal-btn-red:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .field-locked {
+      background-color: #f3f4f6 !important;
+      color: #9ca3af !important;
+      border-color: #e5e7eb !important;
+      cursor: not-allowed !important;
+    }
+    .field-unlocked-required {
+      border-color: #b91c1c !important;
+      background-color: #fffafa !important;
+    }
+    .portal-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .portal-scroll::-webkit-scrollbar-thumb {
+      background: #9ca3af;
+      border-radius: 4px;
+    }
+    .portal-scroll::-webkit-scrollbar-track {
+      background: #e5e7eb;
+    }
+    .donut-seg {
+      cursor: pointer;
+      transition: opacity 0.15s ease, filter 0.15s ease;
+    }
+    .donut-seg:hover {
+      opacity: 0.85;
+      filter: brightness(0.95);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Step Navigation Bar (Supplier View — No trainer/demo buttons) -->
+  <div class="bg-neutral-950 text-neutral-200 border-b border-neutral-800 sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="bg-[#b91c1c] text-white font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wider">
+          Warranty Training
+        </span>
+        <button id="step-btn-1" onclick="setStep(1)" class="px-2.5 py-1 rounded font-semibold bg-[#b91c1c] text-white">
+          1. Dashboard
+        </button>
+        <button id="step-btn-2" onclick="setStep(2)" class="px-2.5 py-1 rounded font-semibold bg-neutral-800 text-neutral-300 hover:bg-neutral-700">
+          2. Claim Header Data
+        </button>
+        <button id="step-btn-3" onclick="setStep(3)" class="px-2.5 py-1 rounded font-semibold bg-neutral-800 text-neutral-300 hover:bg-neutral-700">
+          3. Claim Detail Data
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="restartTraining()" class="px-3 py-1 rounded border border-red-700 bg-[#b91c1c] hover:bg-[#991b1b] text-white font-semibold flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Restart Training
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CNH Black Top Utility Bar -->
+  <header class="bg-black text-white">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button onclick="setStep(1)" class="bg-white text-black px-2.5 py-0.5 rounded-[2px] flex items-center" title="Home">
+          <span class="cnh-wordmark text-xl leading-none">CNH</span>
+        </button>
+        <span class="text-xs text-neutral-300 hidden sm:inline">Supplier Portal — Warranty Module</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] text-neutral-300">
+        <span class="px-1.5 py-0.5 rounded bg-neutral-800 border border-neutral-700 font-mono text-[10px]">EN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- White Sub-header Navigation Bar -->
+  <div class="bg-white border-b border-gray-300 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-bold text-gray-900">Warranty</h1>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-gray-100 border border-gray-300 text-gray-700 font-medium">
+            Warranty Claims Management
+          </span>
+        </div>
+        <nav id="portal-breadcrumb" class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1 mt-0.5">
+          <button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Home</button>
+          <span>/</span>
+          <button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Warranty Claims Management</button>
+          <span>/</span>
+          <span class="text-gray-800 font-semibold">Claim by claim dashboard</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="setStep(1)" title="Home" class="w-8 h-8 rounded-sm bg-black hover:bg-neutral-800 text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+          </svg>
+        </button>
+        <button onclick="openModal('help-modal')" title="Help & Support" class="w-8 h-8 rounded-sm bg-[#b91c1c] hover:bg-[#991b1b] text-white font-bold text-sm flex items-center justify-center">
+          ?
+        </button>
+        <div class="flex items-center gap-2 pl-2.5 border-l border-gray-300">
+          <div class="text-right leading-tight">
+            <div class="text-[11px] font-bold text-gray-900">SUPPLIER TRAINING</div>
+            <div class="text-[10px] text-gray-500 font-mono">ET0184A</div>
+          </div>
+          <div class="w-8 h-8 rounded-full bg-gray-200 border border-gray-300 flex items-center justify-center text-xs font-bold text-gray-700">
+            ST
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 space-y-4">
+
+    <!-- Introductory Screen (Shown before the Dashboard) -->
+    <section id="intro-section" class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+      <div class="bg-black text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider bg-[#b91c1c] px-2 py-0.5 rounded-sm font-bold">Supplier Onboarding</span>
+          <h2 class="text-lg font-bold mt-1.5">CNH Supplier Portal — Warranty Module Training</h2>
+        </div>
+        <div class="bg-white text-black px-2.5 py-1 rounded-[2px]">
+          <span class="cnh-wordmark text-xl leading-none">CNH</span>
+        </div>
+      </div>
+      <div class="p-6 space-y-5 text-xs text-gray-700">
+        <p class="text-sm text-gray-900 leading-relaxed">
+          In this training, you will learn how to <strong>analyze and respond to warranty claims</strong> in the <strong>CNH Supplier Portal</strong>.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="border border-gray-200 bg-gray-50 rounded-sm p-4 space-y-1.5">
+            <div class="font-bold text-[#b91c1c]">1. Claim by Claim Dashboard</div>
+            <p>Review your active agreement, real claim statuses, and open queues.</p>
+          </div>
+          <div class="border border-gray-200 bg-gray-50 rounded-sm p-4 space-y-1.5">
+            <div class="font-bold text-[#b91c1c]">2. Summary Response (Header)</div>
+            <p>Learn how to respond to an entire claim at once and understand feedback field locking.</p>
+          </div>
+          <div class="border border-gray-200 bg-gray-50 rounded-sm p-4 space-y-1.5">
+            <div class="font-bold text-[#b91c1c]">3. Item-by-Item Response (Detail)</div>
+            <p>Select claims via checkbox and analyze individual <strong>MAT</strong> and <strong>FR</strong> line items (one method or the other).</p>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-300 text-amber-950 rounded-sm p-3.5">
+          <strong>Important:</strong> Lack of response closes the claim automatically after the feedback period defined in your active Warranty Agreement.
+        </div>
+        <div class="flex justify-end pt-1">
+          <button onclick="startTraining()" class="portal-btn-red px-6 py-2.5 rounded-sm text-sm font-bold">
+            Start Training →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal Chrome Wrapper (Hidden on Intro & End Screens) -->
+    <div id="portal-workspace" class="hidden space-y-4">
+    <!-- Rectangular Portal Tabs -->
+    <div class="flex flex-wrap gap-1 border-b-2 border-[#b91c1c]">
+      <button id="tab-dashboard" onclick="switchPortalTab('dashboard')" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-sm bg-[#b91c1c] text-white">
+        Claim by claim dashboard
+      </button>
+      <button id="tab-financial" onclick="switchPortalTab('financial')" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-sm bg-gray-300 text-gray-800 hover:bg-gray-200">
+        Financial Overview
+      </button>
+      <button id="tab-docs" onclick="switchPortalTab('docs')" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-sm bg-gray-300 text-gray-800 hover:bg-gray-200">
+        Additional Documents
+      </button>
+    </div>
+
+    <!-- Critical Upload Without Feedback Warning Banner -->
+    <div id="no-feedback-upload-alert" class="hidden bg-red-50 border-2 border-[#b91c1c] text-red-950 px-4 py-3 rounded-sm text-xs shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <span class="bg-[#b91c1c] text-white font-bold px-2 py-0.5 rounded-sm text-[10px] uppercase shrink-0 mt-0.5">
+            Warning
+          </span>
+          <p class="leading-relaxed">
+            <strong>Warning:</strong> Attaching a file without selecting a feedback decision (Accepted, Partially Accepted, or Rejected) does <strong>NOT</strong> change the claim status. The system interprets this as no feedback and will automatically close the claim after the feedback period expires. Always verify that the claim status has updated.
+          </p>
+        </div>
+        <button onclick="this.closest('#no-feedback-upload-alert').classList.add('hidden')" class="text-[#b91c1c] hover:text-red-950 font-bold text-sm leading-none">&times;</button>
+      </div>
+    </div>
+
+    <!-- Post-Save Banner: Disappearing Claims Forwarded to CNH -->
+    <div id="cnh-forwarded-alert" class="hidden bg-sky-50 border-2 border-sky-700 text-sky-950 px-4 py-3 rounded-sm text-xs shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <span class="bg-sky-700 text-white font-bold px-2 py-0.5 rounded-sm text-[10px] uppercase shrink-0 mt-0.5">
+            Forwarded to CNH
+          </span>
+          <div class="space-y-0.5">
+            <p class="font-bold">It is normal for answered claims to disappear from your list.</p>
+            <p id="cnh-forwarded-desc">
+              They have been <strong>forwarded to the CNH Analyst for review</strong> and are now counted under <em>"Claims Open for CNH review"</em> on the Dashboard.
+            </p>
+          </div>
+        </div>
+        <button id="go-step-3-banner-btn" onclick="setStep(3)" class="bg-[#b91c1c] hover:bg-[#991b1b] text-white font-semibold px-3.5 py-1.5 rounded-sm text-xs shrink-0">
+          Proceed to Step 3: Claim Detail Data →
+        </button>
+      </div>
+    </div>
+
+    <!-- Persistent Accordion 1: Warranty agreement header info (Visible on ALL 3 steps) -->
+    <div id="persistent-wa-info" class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+      <button onclick="toggleSection('wa-info-body', 'wa-info-icon')" class="portal-accordion-header w-full px-4 py-2 flex items-center justify-between text-xs font-bold text-gray-900">
+        <span>Warranty agreement header info</span>
+        <span id="wa-info-icon" class="font-mono text-sm">−</span>
+      </button>
+      <div id="wa-info-body" class="p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs bg-white">
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">WA Number</span>
+          <span class="font-mono font-bold text-gray-900">00000000005000000000</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Description</span>
+          <span class="font-semibold text-gray-900">Training Live</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Recovery Method</span>
+          <span class="font-semibold text-gray-900">CBC</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Sector</span>
+          <span class="font-semibold text-gray-900">AG.CE</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Vendor Level</span>
+          <span class="font-semibold text-gray-900">GU</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Valid From</span>
+          <span class="font-semibold text-gray-900">Per Agreement</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Valid To</span>
+          <span class="font-semibold text-gray-900">Active</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Submission Frequency</span>
+          <span class="font-semibold text-gray-900">I (Weeks)</span>
+        </div>
+        <div>
+          <span class="text-gray-500 block text-[10px] uppercase">Feedback Period</span>
+          <span class="font-bold text-[#b91c1c]">Per Agreement</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persistent Accordion 2: Filter (Enabled after clicking Submitted or Resubmitted) -->
+    <div id="persistent-filter" class="hidden bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+      <button onclick="toggleSection('global-filter-body', 'global-filter-icon')" class="portal-accordion-header w-full px-4 py-2 flex items-center justify-between text-xs font-bold text-gray-900">
+        <span>Filter</span>
+        <span id="global-filter-icon" class="font-mono text-sm">+</span>
+      </button>
+      <div id="global-filter-body" class="hidden p-3 grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs bg-white">
+        <div>
+          <label class="block text-gray-600 mb-1">Claim Status</label>
+          <select id="filter-status" onchange="renderHeaderTable()" class="w-full border border-gray-300 rounded-sm px-2 py-1.5 bg-white">
+            <option value="ALL">All Open Claims</option>
+            <option value="Resubmitted">Resubmitted</option>
+            <option value="Submitted">Submitted</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-gray-600 mb-1">Claim Number</label>
+          <input id="filter-number" oninput="renderHeaderTable()" type="text" placeholder="e.g. 724000000000" class="w-full border border-gray-300 rounded-sm px-2 py-1.5" />
+        </div>
+        <div>
+          <label class="block text-gray-600 mb-1">Causal Part</label>
+          <input id="filter-part" oninput="renderHeaderTable()" type="text" placeholder="12345678 PART" class="w-full border border-gray-300 rounded-sm px-2 py-1.5" />
+        </div>
+        <div class="flex items-end">
+          <button onclick="clearFilters()" class="px-3 py-1.5 border border-gray-300 rounded-sm bg-gray-100 hover:bg-gray-200 font-semibold">
+            Clear Filters
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step Instruction Box -->
+    <div id="step-instruction-box" class="bg-blue-50 border-l-4 border-[#b91c1c] border-y border-r border-blue-200 text-gray-900 px-4 py-2.5 rounded-r-sm text-xs shadow-sm">
+      <strong class="text-[#b91c1c]">What to do in this step:</strong>
+      <span id="step-instruction-text">Click directly on the <strong>Submitted</strong> or <strong>Resubmitted</strong> slice of the "Claims Open for Supplier review" pie chart below to open the claims list.</span>
+    </div>
+
+    <!-- Post-Step-3 Results Summary Banner (Shown on Dashboard after Step 3) -->
+    <div id="dashboard-results-banner" class="hidden bg-emerald-50 border-2 border-emerald-700 text-emerald-950 px-4 py-3 rounded-sm text-xs shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <p class="font-bold">Updated Dashboard Results — Your Responses Are Now Reflected Below</p>
+          <p id="dashboard-results-text">
+            You can now see the updated values in both the <strong>pie charts</strong> and the <strong>Claim Batch table</strong> below, matching the decisions you made during Step 2 and Step 3.
+          </p>
+        </div>
+        <button onclick="finishTraining()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-4 py-1.5 rounded-sm text-xs shrink-0">
+          Finish Training →
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== STEP 1: CLAIM BY CLAIM DASHBOARD ==================== -->
+    <section id="step-1-section" class="space-y-3">
+      <!-- 3 Pie Charts Row -->
+      <div class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+        <button onclick="toggleSection('overview-body', 'overview-icon')" class="portal-accordion-header w-full px-4 py-2 flex items-center justify-between text-xs font-bold text-gray-900">
+          <span>Overview — Claim by Claim Dashboard</span>
+          <span id="overview-icon" class="font-mono text-sm">−</span>
+        </button>
+        <div id="overview-body" class="p-4 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <!-- Chart 1: Claims Open for Supplier review -->
+          <div class="flex flex-col items-center">
+            <h3 class="text-xs font-bold text-gray-900 mb-2">Claims Open for Supplier review</h3>
+            <svg id="chart-supplier-svg" viewBox="0 0 120 120" class="w-40 h-40"></svg>
+            <div class="flex flex-wrap justify-center gap-3 mt-2 text-[10px] text-gray-700">
+              <button onclick="openQueueFromChart('Submitted')" class="flex items-center gap-1 hover:underline font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#005587] inline-block"></span> Submitted (<span id="legend-submitted" class="text-[#b91c1c] font-bold">3</span>)
+              </button>
+              <button onclick="openQueueFromChart('Resubmitted')" class="flex items-center gap-1 hover:underline font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#0093d0] inline-block"></span> Resubmitted (<span id="legend-resubmitted" class="text-[#b91c1c] font-bold">3</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Chart 2: Claims Open for CNH review -->
+          <div class="flex flex-col items-center">
+            <h3 class="text-xs font-bold text-gray-900 mb-2">Claims Open for CNH review</h3>
+            <svg viewBox="0 0 120 120" class="w-40 h-40">
+              <circle cx="60" cy="60" r="52" fill="#c2c200" />
+              <path d="M60,60 L60,8 A52,52 0 0,1 86,15 Z" fill="#b91c1c" />
+              <text id="chart-cnh-rejected" x="71" y="27" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">5</text>
+              <text id="chart-cnh-onhold" x="60" y="96" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">58</text>
+            </svg>
+            <div class="flex flex-wrap justify-center gap-2.5 mt-2 text-[10px] text-gray-700">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#65a30d] inline-block"></span> Partially accepted (<span id="legend-partial">0</span>)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#b91c1c] inline-block"></span> Rejected (<span id="legend-rejected">5</span>)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#c2c200] inline-block"></span> On hold (<span id="legend-onhold">58</span>)</span>
+            </div>
+          </div>
+
+          <!-- Chart 3: Claims Closed -->
+          <div class="flex flex-col items-center">
+            <h3 class="text-xs font-bold text-gray-900 mb-2">Claims Closed</h3>
+            <svg viewBox="0 0 120 120" class="w-40 h-40">
+              <circle cx="60" cy="60" r="52" fill="#b91c1c" />
+              <path d="M60,60 L60,8 A52,52 0 0,0 42,11 Z" fill="#7e22ce" />
+              <text x="53" y="24" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700">61</text>
+              <text x="64" y="96" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">979</text>
+            </svg>
+            <div class="flex flex-wrap justify-center gap-x-2.5 gap-y-1 mt-2 text-[10px] text-gray-700">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#15803d] inline-block"></span> Accepted (<span id="legend-accepted">0</span>)</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#84cc16] inline-block"></span> Partially accepted - Closed</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#b91c1c] inline-block"></span> Rejected - Closed</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#ea580c] inline-block"></span> Discarded</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#7e22ce] inline-block"></span> Settled</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Multi-Column Claim Batch Table -->
+      <div class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+        <div class="overflow-x-auto portal-scroll">
+          <table class="w-full text-center text-[11px] border-collapse min-w-[1150px]">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-300 text-gray-800 font-bold">
+                <th rowspan="2" class="p-2 pl-4 text-left border-r border-gray-200 align-middle">Claim Batch submission date</th>
+                <th rowspan="2" class="p-2 border-r border-gray-200 align-middle">TOTAL</th>
+                <th colspan="4" class="p-1.5 border-r border-gray-200 border-b border-gray-200">TOTAL OPEN</th>
+                <th colspan="1" class="p-1.5 border-r border-gray-200 border-b border-gray-200">TOTAL ON HOLD</th>
+                <th colspan="5" class="p-1.5 border-b border-gray-200">TOTAL CLOSED</th>
+              </tr>
+              <tr class="bg-gray-50 border-b border-gray-300 text-gray-700 font-semibold text-[10px]">
+                <th class="p-1.5 border-r border-gray-200">Submitted</th>
+                <th class="p-1.5 border-r border-gray-200">Partially accepted</th>
+                <th class="p-1.5 border-r border-gray-200">Rejected</th>
+                <th class="p-1.5 border-r border-gray-200">Resubmitted</th>
+                <th class="p-1.5 border-r border-gray-200">On hold</th>
+                <th class="p-1.5 border-r border-gray-200">Accepted</th>
+                <th class="p-1.5 border-r border-gray-200">Partially accepted - Closed</th>
+                <th class="p-1.5 border-r border-gray-200">Rejected - Closed</th>
+                <th class="p-1.5 border-r border-gray-200">Discarded</th>
+                <th class="p-1.5">Settled</th>
+              </tr>
+            </thead>
+            <tbody id="batch-years-tbody" class="divide-y divide-gray-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: CLAIM HEADER DATA ==================== -->
+    <section id="step-2-section" class="hidden space-y-3">
+      <div class="bg-blue-50 border border-blue-300 text-blue-950 px-4 py-2.5 rounded-sm text-xs space-y-1">
+        <p><strong>Important — Two Ways to Respond (Choose One):</strong></p>
+        <p>
+          In <strong>Step 2 (Claim Header Data)</strong>, claims are shown in <strong>summary view</strong>, and your Accept (✓), Partially Accept (%), or Reject (✕) decision applies to the <strong>entire claim</strong>.
+          In <strong>Step 3 (Claim Detail Data)</strong>, you can accept, partially accept, or reject <strong>item by item</strong> (MAT / FR).
+          Use <strong>one method or the other</strong> for each claim.
+        </p>
+        <p class="text-[#b91c1c] font-bold">
+          LACK OF RESPONSE CLOSES THE CLAIM AUTOMATICALLY after the agreement feedback period.
+        </p>
+      </div>
+
+      <div class="bg-amber-50 border border-amber-300 text-amber-950 px-4 py-2.5 rounded-sm text-xs flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <strong>Feedback Locking Rule:</strong> <em>Percentage approved</em>, <em>Supplier feedback cluster</em>, and <em>Conversation entry</em> remain <strong>disabled</strong> until you click <strong>✓</strong> (Accept), <strong>%</strong> (Partially Accept), or <strong>✕</strong> (Reject) on that row.
+        </div>
+        <span id="header-clusters-badge" class="font-mono font-bold text-[#b91c1c] bg-white border border-red-200 px-2 py-0.5 rounded-sm">
+          0 clusters selected
+        </span>
+      </div>
+
+      <div class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+        <div class="portal-accordion-header px-4 py-2 text-xs font-bold text-gray-900 flex flex-wrap items-center justify-between gap-2">
+          <span>Claims — Header Data <span id="active-queue-badge" class="ml-2 text-[10px] bg-sky-100 text-sky-900 border border-sky-300 px-2 py-0.5 rounded-sm font-semibold">Queue: Resubmitted</span></span>
+          <span class="text-[11px] font-normal text-gray-600">Select a decision (✓ / % / ✕) on each claim, then click <strong>Save</strong></span>
+        </div>
+
+        <div class="overflow-x-auto portal-scroll">
+          <table class="w-full text-left border-collapse min-w-[1520px] text-[11px]">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-300 text-gray-700 font-bold">
+                <th class="p-2 text-center w-9">Sel</th>
+                <th class="p-2 text-center">Days left</th>
+                <th class="p-2">Claim number</th>
+                <th class="p-2">Warranty start /<br>Production date</th>
+                <th class="p-2">Production plant /<br>Failure &amp; hours</th>
+                <th class="p-2">Market /<br>Causal Part</th>
+                <th class="p-2 text-right">Total Amount<br>T&amp;C (USD)</th>
+                <th class="p-2">Dealer comments &amp;<br>additional details</th>
+                <th class="p-2 text-center">Decision<br>(✓ / % / ✕)</th>
+                <th class="p-2 text-center">% Approved</th>
+                <th class="p-2 text-right">Value<br>approved</th>
+                <th class="p-2">Supplier feedback<br>cluster</th>
+                <th class="p-2">Conversation entry</th>
+                <th class="p-2 text-center">Technical<br>Doc</th>
+                <th class="p-2 text-center">Other claim<br>documents</th>
+                <th class="p-2 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="header-tbody" class="divide-y divide-gray-200"></tbody>
+          </table>
+        </div>
+
+        <div class="bg-gray-100 border-t border-gray-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="requestSave('header')" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">
+              Save
+            </button>
+            <button onclick="cancelHeaderChanges()" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">
+              Cancel
+            </button>
+            <button onclick="approveAllHeader()" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">
+              Approve All
+            </button>
+            <button onclick="setStep(3)" class="px-4 py-1.5 rounded-sm bg-neutral-800 hover:bg-black text-white text-xs font-semibold">
+              Go to Step 3: Claim Detail Data →
+            </button>
+          </div>
+          <span id="header-feedback-status" class="text-xs font-semibold text-gray-700"></span>
+        </div>
+      </div>
+
+      <!-- Conversation History -->
+      <div class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+        <div class="portal-accordion-header px-4 py-2 text-xs font-bold text-gray-900">
+          Claim conversation history
+        </div>
+        <div id="conversation-history-list" class="p-3 space-y-2 text-xs">
+          <div class="p-2.5 bg-gray-50 border border-gray-200 rounded-sm flex flex-wrap justify-between gap-2">
+            <span><strong>CNH Analyst (System):</strong> Claim resubmitted for supplier feedback within the agreement period.</span>
+            <span class="font-mono text-[10px] text-gray-500">System Log</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: CLAIM SELECTION & CLAIM DETAIL DATA ==================== -->
+    <section id="step-3-section" class="hidden space-y-3">
+      <!-- STEP 3A: Separate Screen — Checkbox Claim Selection List -->
+      <div id="step-3a-view" class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+        <div class="portal-accordion-header px-4 py-2 text-xs font-bold text-gray-900 flex flex-wrap items-center justify-between gap-2">
+          <span>Step 3A — Select one or more claims to analyze item by item</span>
+          <button onclick="openStep3B()" class="portal-btn-red px-3.5 py-1 rounded-sm text-xs font-semibold">
+            Goto Details
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-gray-100 border-b border-gray-300 text-gray-700 font-bold">
+                <th class="p-2.5 text-center w-12">Select</th>
+                <th class="p-2.5">Claim Number</th>
+                <th class="p-2.5">Production Plant</th>
+                <th class="p-2.5">Causal Part</th>
+                <th class="p-2.5 text-right">Total Amount T&amp;C (USD)</th>
+                <th class="p-2.5 text-center">Status</th>
+              </tr>
+            </thead>
+            <tbody id="step3-claims-list" class="divide-y divide-gray-200"></tbody>
+          </table>
+        </div>
+        <div class="bg-gray-100 border-t border-gray-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="openStep3B()" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">
+            Goto Details →
+          </button>
+          <span class="text-xs text-gray-600">Select a claim via checkbox and click <strong>Goto Details</strong> to open its line items.</span>
+        </div>
+      </div>
+
+      <!-- STEP 3B: Separate Screen — Claim Detail Data Table (MAT & FR Line Items) -->
+      <div id="step-3b-view" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="backToStep3A()" class="px-3.5 py-1.5 rounded-sm bg-neutral-800 hover:bg-black text-white text-xs font-semibold flex items-center gap-1.5">
+            ← Back to Claim List (Step 3A)
+          </button>
+        </div>
+
+        <div class="bg-white border border-gray-300 rounded-sm shadow-sm p-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
+          <div>
+            <span class="text-gray-500 block text-[10px] uppercase">Claim Number</span>
+            <strong id="detail-claim-num" class="font-mono text-gray-900">724000000000</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block text-[10px] uppercase">Plant / Market</span>
+            <strong id="detail-plant-label" class="text-gray-900">BENSON MANUFACTURING PLANT (BN01) / US</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block text-[10px] uppercase">Causal Part</span>
+            <strong id="detail-part-label" class="font-mono text-gray-900">2345678 PART</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block text-[10px] uppercase">Defect Code</span>
+            <strong class="text-gray-900">709 Seized/locked</strong>
+          </div>
+          <div>
+            <span class="text-gray-500 block text-[10px] uppercase">Failure Mode</span>
+            <strong class="text-gray-900">33110BA PARKING BRAKE INTERNAL CONTROLS</strong>
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+          <div class="portal-accordion-header px-4 py-2 text-xs font-bold text-gray-900 flex flex-wrap items-center justify-between gap-2">
+            <span>Step 3B — Claim Detail Data (Individual MAT &amp; FR Line Items)</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="applyMassPartial()" class="px-2.5 py-1 rounded-sm bg-white border border-gray-400 hover:bg-gray-100 text-[11px] font-semibold">
+                Mass Entry (50% Partial)
+              </button>
+              <button onclick="downloadDetailExcel()" class="px-2.5 py-1 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-semibold">
+                Excel Download
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto portal-scroll">
+            <table class="w-full text-left border-collapse min-w-[1260px] text-[11px]">
+              <thead>
+                <tr class="bg-gray-100 border-b border-gray-300 text-gray-700 font-bold">
+                  <th class="p-2">Position</th>
+                  <th class="p-2">Item / Description</th>
+                  <th class="p-2 text-right">Qty / Hours</th>
+                  <th class="p-2 text-right">Amount T&amp;C (USD)</th>
+                  <th class="p-2 text-right">Last Negotiated Cost</th>
+                  <th class="p-2 text-center">Currency</th>
+                  <th class="p-2 text-center">Decision<br>(✓ / % / ✕)</th>
+                  <th class="p-2 text-center">% Approved</th>
+                  <th class="p-2 text-right">Value<br>approved</th>
+                  <th class="p-2">Supplier feedback<br>cluster</th>
+                  <th class="p-2">Conversation entry</th>
+                </tr>
+              </thead>
+              <tbody id="detail-tbody" class="divide-y divide-gray-200"></tbody>
+            </table>
+          </div>
+
+          <div class="bg-gray-100 border-t border-gray-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="requestSave('detail')" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">
+                Save
+              </button>
+              <button onclick="cancelDetailChanges()" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">
+                Cancel
+              </button>
+              <button onclick="backToStep3A()" class="px-4 py-1.5 rounded-sm bg-neutral-800 hover:bg-black text-white text-xs font-semibold">
+                Back to Claim List
+              </button>
+              <button onclick="finishTraining()" class="px-4 py-1.5 rounded-sm bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+                Finish Training →
+              </button>
+            </div>
+            <span id="detail-feedback-status" class="text-xs font-semibold text-gray-700"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Reminders & Official Support (No Quiz) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white border border-gray-300 rounded-sm shadow-sm p-4 text-xs space-y-2">
+          <h3 class="font-bold text-sm text-gray-900">Key Reminders</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-gray-700">
+            <li><strong>Decision before feedback:</strong> <em>Percentage approved</em>, <em>Supplier feedback cluster</em>, and <em>Conversation entry</em> unlock only after selecting ✓, %, or ✕.</li>
+            <li><strong>Attachments do not replace feedback:</strong> Always select a decision before saving; otherwise the system may close the claim automatically after the agreement feedback period.</li>
+            <li><strong>Disappearing claims are normal:</strong> Once saved, answered claims leave your pending queue and are forwarded to the CNH Analyst for review.</li>
+          </ul>
+        </div>
+        <div class="bg-black text-white rounded-sm p-4 flex flex-col justify-between gap-3 shadow-sm">
+          <div>
+            <h3 class="font-bold text-sm">Official CNH Support</h3>
+            <p class="text-xs text-neutral-300 mt-1">
+              For operational questions about the Warranty module or active agreements:
+            </p>
+          </div>
+          <a href="mailto:supplierwarranty@cnh.com" class="inline-block w-fit bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs font-bold px-4 py-2 rounded-sm">
+            supplierwarranty@cnh.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Tabs (Financial Overview / Additional Documents) -->
+    <section id="secondary-tab-section" class="hidden bg-white border border-gray-300 rounded-sm p-5 text-xs space-y-3 shadow-sm">
+      <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+        <h2 id="secondary-tab-title" class="font-bold text-sm text-gray-900">Financial Overview</h2>
+        <button onclick="switchPortalTab('dashboard')" class="text-[#b91c1c] font-semibold hover:underline">
+          Back to Claim by claim dashboard
+        </button>
+      </div>
+      <p id="secondary-tab-desc" class="text-gray-700"></p>
+    </section>
+    </div>
+
+    <!-- End of Training Screen -->
+    <section id="completion-section" class="hidden bg-white border border-gray-300 rounded-sm shadow-sm overflow-hidden">
+      <div class="bg-black text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider bg-emerald-700 px-2 py-0.5 rounded-sm font-bold">Completed</span>
+          <h2 class="text-lg font-bold mt-1.5">Training Completed</h2>
+        </div>
+        <div class="bg-white text-black px-2.5 py-1 rounded-[2px]">
+          <span class="cnh-wordmark text-xl leading-none">CNH</span>
+        </div>
+      </div>
+      <div class="p-6 space-y-5 text-xs text-gray-700">
+        <p class="text-sm text-gray-900 leading-relaxed">
+          You have reached the end of the <strong>CNH Supplier Portal — Warranty Module</strong> training.
+          You may now close this training or redo it from the beginning.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="restartTraining()" class="portal-btn-red px-5 py-2 rounded-sm text-xs font-bold">
+            Redo Training
+          </button>
+          <button onclick="closeTraining()" class="px-5 py-2 rounded-sm bg-neutral-800 hover:bg-black text-white text-xs font-bold">
+            Close Training
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Dealer comments & additional details -->
+  <div id="dealer-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-sm shadow-2xl max-w-2xl w-full overflow-hidden border border-gray-300">
+      <div class="bg-black text-white px-4 py-2.5 flex items-center justify-between">
+        <h3 class="text-xs font-bold">Show dealer comments and additional details — Claim <span id="dm-claim"></span></h3>
+        <button onclick="closeModal('dealer-modal')" class="text-neutral-300 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-gray-50 border border-gray-200 p-3 rounded-sm">
+          <div><span class="text-gray-500 block text-[10px]">VIN / VAN</span><strong>0018060392</strong></div>
+          <div><span class="text-gray-500 block text-[10px]">Brand / Division</span><strong>CS / CE</strong></div>
+          <div><span class="text-gray-500 block text-[10px]">Plant</span><strong>BN01 / WI01</strong></div>
+          <div><span class="text-gray-500 block text-[10px]">Model</span><strong>DL550 T4 FINAL</strong></div>
+        </div>
+        <div class="border border-gray-200 p-3 rounded-sm bg-white">
+          <p class="font-bold text-gray-800 mb-1">Dealer Comment</p>
+          <p class="text-gray-600">Failure occurred during normal operation. Supporting photos and diagnostic report attached for supplier review.</p>
+        </div>
+        <table class="w-full text-left border border-gray-200 text-[11px]">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-2">Position</th>
+              <th class="p-2">Item</th>
+              <th class="p-2 text-right">Qty / Hours</th>
+              <th class="p-2 text-right">Amount T&amp;C (USD)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr><td class="p-2 font-semibold">MAT</td><td class="p-2">12345678 PART</td><td class="p-2 text-right">4.00</td><td class="p-2 text-right">34,892.40</td></tr>
+            <tr><td class="p-2 font-semibold">FR</td><td class="p-2">33110BA LABOUR</td><td class="p-2 text-right">188.00</td><td class="p-2 text-right">1,880.00</td></tr>
+          </tbody>
+        </table>
+        <div class="flex justify-end">
+          <button onclick="closeModal('dealer-modal')" class="px-4 py-1.5 bg-neutral-800 hover:bg-black text-white rounded-sm font-semibold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Other claim documents (Upload) -->
+  <div id="upload-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-sm shadow-2xl max-w-lg w-full overflow-hidden border border-gray-300">
+      <div class="bg-gray-200 border-b border-gray-300 px-4 py-2.5 flex items-center justify-between">
+        <h3 class="text-xs font-bold text-gray-900">Other claim documents — Claim <span id="up-claim-label"></span></h3>
+        <button onclick="closeModal('upload-modal')" class="text-gray-600 hover:text-black text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Document title *</label>
+          <input id="up-title" type="text" value="ROOT CAUSE REPORT" class="w-full border border-gray-300 rounded-sm px-2.5 py-1.5" />
+        </div>
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">Comment</label>
+          <input id="up-comment" type="text" value="8D Analysis Report" class="w-full border border-gray-300 rounded-sm px-2.5 py-1.5" />
+        </div>
+        <div>
+          <label class="block font-semibold text-gray-700 mb-1">File upload</label>
+          <input id="up-file" type="text" value="8D_Report_724000000000.pdf" class="w-full border border-gray-300 rounded-sm px-2.5 py-1.5 font-mono" />
+        </div>
+        <div class="border border-gray-200 rounded-sm overflow-hidden">
+          <div class="bg-gray-100 px-3 py-1.5 font-bold text-gray-700 text-[11px]">Uploaded Documents</div>
+          <div id="up-overview-list" class="p-2.5 text-[11px] text-gray-600">No documents attached to this claim yet.</div>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button onclick="closeModal('upload-modal')" class="px-4 py-1.5 border border-gray-300 rounded-sm hover:bg-gray-100 font-semibold">Close</button>
+          <button onclick="confirmUploadDoc()" class="portal-btn-red px-4 py-1.5 rounded-sm font-semibold">Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Save Confirmation -->
+  <div id="confirm-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-sm shadow-2xl max-w-md w-full p-5 text-center border border-gray-300">
+      <h3 class="text-sm font-bold text-gray-900 mb-2">Confirm Save</h3>
+      <p class="text-xs text-gray-700 mb-5">
+        Are you sure you want to save the changes to the claims? No further updates will be possible.
+      </p>
+      <div class="flex justify-center gap-3">
+        <button onclick="executeSave()" class="portal-btn-red px-5 py-1.5 rounded-sm text-xs font-semibold">Yes</button>
+        <button onclick="closeModal('confirm-modal')" class="px-5 py-1.5 rounded-sm bg-neutral-800 hover:bg-black text-white text-xs font-semibold">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Help & Support -->
+  <div id="help-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-sm shadow-2xl max-w-md w-full overflow-hidden border border-gray-300">
+      <div class="bg-black text-white px-4 py-2.5 flex items-center justify-between">
+        <h3 class="text-xs font-bold">Warranty Support</h3>
+        <button onclick="closeModal('help-modal')" class="text-neutral-300 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div class="p-4 text-xs text-gray-700 space-y-2.5">
+        <p>Interactive supplier portal training for the <strong>CNH Warranty Module</strong>.</p>
+        <p>Official support contact: <strong class="text-[#b91c1c]">supplierwarranty@cnh.com</strong></p>
+        <div class="flex justify-end">
+          <button onclick="closeModal('help-modal')" class="portal-btn-red px-4 py-1.5 rounded-sm font-semibold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-neutral-900 text-white text-xs px-4 py-2.5 rounded-sm shadow-xl hidden z-50 border border-neutral-700"></div>
+
+  <script>
+    const CLUSTERS = [
+      { code: '', label: '— Select feedback cluster —' },
+      { code: 'DF', label: 'CNHI DESIGN FAIL (DF)' },
+      { code: 'IC', label: 'CNHI INCORRECT ASSEMBLY (IC)' },
+      { code: 'CU', label: 'DEALER/CUSTOMER MISUSE/BAD MAINTENANCE (CU)' },
+      { code: 'IN', label: 'MISSING OR INCOMPLETE CNHI INFORMATION (IN)' }
+    ];
+
+    const BATCH_YEARS = [
+      {
+        year: '2024',
+        total: 685,
+        submitted: 0,
+        partial: 0,
+        rejected: 5,
+        resubmitted: 0,
+        onHold: 58,
+        accepted: 0,
+        partialClosed: 7,
+        rejectedClosed: 583,
+        discarded: 0,
+        settled: 32,
+        batches: []
+      },
+      {
+        year: '2025',
+        total: 431,
+        submitted: 3,
+        partial: 0,
+        rejected: 0,
+        resubmitted: 3,
+        onHold: 0,
+        accepted: 0,
+        partialClosed: 0,
+        rejectedClosed: 396,
+        discarded: 0,
+        settled: 29,
+        batches: [
+          { date: 'Batch A', total: 15, submitted: 3, partial: 0, rejected: 0, resubmitted: 0, onHold: 0, accepted: 0, partialClosed: 0, rejectedClosed: 10, discarded: 0, settled: 2 },
+          { date: 'Batch B', total: 21, submitted: 0, partial: 0, rejected: 0, resubmitted: 3, onHold: 0, accepted: 0, partialClosed: 0, rejectedClosed: 15, discarded: 0, settled: 3 },
+          { date: 'Batch C', total: 15, submitted: 0, partial: 0, rejected: 0, resubmitted: 0, onHold: 0, accepted: 0, partialClosed: 0, rejectedClosed: 14, discarded: 0, settled: 1 }
+        ]
+      }
+    ];
+
+    function createInitialHeaderClaims() {
+      return [
+        { id: 0, number: '724000000000', days: 30, warrantyStart: 'Per Agreement', prodDate: 'Sample', plant: 'WICHITA MANUFACTURING PLANT (WI01)', failureDate: 'Sample', hours: '1,240 h', market: 'US', part: '12345678 PART', total: 4660.27, action: null, pct: '', valueApproved: null, cluster: '', comment: '', techDoc: 'TD-WI01.pdf', docs: [], status: 'Resubmitted', locked: false },
+        { id: 1, number: '724000000001', days: 30, warrantyStart: 'Per Agreement', prodDate: 'Sample', plant: 'WICHITA MANUFACTURING PLANT (WI01)', failureDate: 'Sample', hours: '980 h', market: 'US', part: '12345678 PART', total: 5347.44, action: null, pct: '', valueApproved: null, cluster: '', comment: '', techDoc: 'TD-WI02.pdf', docs: [], status: 'Resubmitted', locked: false },
+        { id: 2, number: '724000000002', days: 30, warrantyStart: 'Per Agreement', prodDate: 'Sample', plant: 'WICHITA MANUFACTURING PLANT (WI01)', failureDate: 'Sample', hours: '1,510 h', market: 'US', part: '12345678 PART', total: 5333.81, action: null, pct: '', valueApproved: null, cluster: '', comment: '', techDoc: 'TD-WI03.pdf', docs: [], status: 'Resubmitted', locked: false }
+      ];
+    }
+
+    function createStep3Claims() {
+      return [
+        { number: '724000000000', plant: 'BENSON MANUFACTURING PLANT (BN01)', market: 'US', part: '2345678 PART', total: 38106.00, status: 'Resubmitted', selected: true },
+        { number: '724000000003', plant: 'WICHITA MANUFACTURING PLANT (WI01)', market: 'US', part: '12345678 PART', total: 12450.00, status: 'Submitted', selected: false }
+      ];
+    }
+
+    function createInitialDetailItems() {
+      return [
+        { id: 0, pos: 'MAT', desc: '2345678 PART — Causal part (709 Seized/locked)', qty: '4.00', amount: 34892.40, lastCost: 34892.40, action: null, pct: '', cluster: '', comment: '', locked: false },
+        { id: 1, pos: 'MAT', desc: '2345678 PART — Seal kit', qty: '1.00', amount: 1273.60, lastCost: 1273.60, action: null, pct: '', cluster: '', comment: '', locked: false },
+        { id: 2, pos: 'FR', desc: '33110BA — Diagnostics labour', qty: '3.00', amount: 30.00, lastCost: 30.00, action: null, pct: '', cluster: '', comment: '', locked: false },
+        { id: 3, pos: 'FR', desc: '33110BA — Replacement (PARKING BRAKE INTERNAL CONTROLS)', qty: '188.00', amount: 1880.00, lastCost: 1880.00, action: null, pct: '', cluster: '', comment: '', locked: false },
+        { id: 4, pos: 'FR', desc: '33110BA — Bench test', qty: '3.00', amount: 30.00, lastCost: 30.00, action: null, pct: '', cluster: '', comment: '', locked: false }
+      ];
+    }
+
+    let headerClaims = createInitialHeaderClaims();
+    let step3Claims = createStep3Claims();
+    let detailItems = createInitialDetailItems();
+    let expandedYears = { '2025': true };
+    let activeUploadIdx = 0;
+    let pendingSaveMode = 'header';
+    let dashboardCounts = {
+      submitted: 3,
+      partial: 0,
+      rejected: 5,
+      resubmitted: 3,
+      onHold: 58,
+      accepted: 0,
+      partialClosed: 7,
+      rejectedClosed: 979,
+      discarded: 0,
+      settled: 61
+    };
+
+    const STEP_INSTRUCTIONS = {
+      1: 'Click directly on the <strong>Submitted</strong> or <strong>Resubmitted</strong> slice of the "Claims Open for Supplier review" pie chart below to open the claims list.',
+      2: 'Claims are displayed here in <strong>summary view</strong>: Accept (✓), Partially Accept (%), or Reject (✕) applies to the <strong>entire claim</strong>. If you prefer to respond <strong>item by item</strong>, use <strong>Step 3</strong> instead (choose one method or the other). <strong>Lack of response closes the claim automatically.</strong>',
+      3: 'Select one or more claims using the <strong>checkbox</strong> below, then click <strong>Goto Details</strong> to open the item-by-item screen.'
+    };
+    const STEP_3B_INSTRUCTION = 'Analyze each individual <strong>MAT / FR</strong> line item (Accept ✓, Partially Accept %, or Reject ✕). Click <strong>Save</strong> when finished, or <strong>Back to Claim List</strong> to return to Step 3A.';
+
+    function startTraining() {
+      document.getElementById('intro-section').classList.add('hidden');
+      document.getElementById('completion-section').classList.add('hidden');
+      document.getElementById('portal-workspace').classList.remove('hidden');
+      setStep(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function finishTraining() {
+      document.getElementById('portal-workspace').classList.add('hidden');
+      document.getElementById('intro-section').classList.add('hidden');
+      document.getElementById('completion-section').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeTraining() {
+      document.getElementById('completion-section').innerHTML = `
+        <div class="p-8 text-center space-y-3">
+          <h2 class="text-base font-bold text-gray-900">Training Closed</h2>
+          <p class="text-xs text-gray-600">You may now close this browser tab, or click below to redo the training.</p>
+          <button onclick="restartTraining()" class="portal-btn-red px-4 py-1.5 rounded-sm text-xs font-semibold">Redo Training</button>
+        </div>
+      `;
+    }
+
+    function setStep(step) {
+      document.getElementById('secondary-tab-section').classList.add('hidden');
+      [1, 2, 3].forEach(s => {
+        const sec = document.getElementById(`step-${s}-section`);
+        const btn = document.getElementById(`step-btn-${s}`);
+        if (s === step) {
+          sec.classList.remove('hidden');
+          btn.className = 'px-2.5 py-1 rounded font-semibold bg-[#b91c1c] text-white';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'px-2.5 py-1 rounded font-semibold bg-neutral-800 text-neutral-300 hover:bg-neutral-700';
+        }
+      });
+
+      const instr = document.getElementById('step-instruction-text');
+      const bc = document.getElementById('portal-breadcrumb');
+      if (step === 1) {
+        instr.innerHTML = STEP_INSTRUCTIONS[1];
+        bc.innerHTML = `<button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Home</button><span>/</span><button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Warranty Claims Management</button><span>/</span><span class="text-gray-800 font-semibold">Claim by claim dashboard</span>`;
+      } else if (step === 2) {
+        instr.innerHTML = STEP_INSTRUCTIONS[2];
+        bc.innerHTML = `<button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Home</button><span>/</span><button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Warranty Claims Management</button><span>/</span><span class="text-gray-800 font-semibold">Claim Header Data</span>`;
+      } else if (step === 3) {
+        document.getElementById('step-3b-view').classList.add('hidden');
+        document.getElementById('step-3a-view').classList.remove('hidden');
+        instr.innerHTML = STEP_INSTRUCTIONS[3];
+        bc.innerHTML = `<button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Home</button><span>/</span><button onclick="setStep(2)" class="hover:text-[#b91c1c] hover:underline">Claim Header Data</button><span>/</span><span class="text-gray-800 font-semibold">Select Claim (Step 3A)</span>`;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchPortalTab(tab) {
+      ['dashboard', 'financial', 'docs'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        el.className = t === tab
+          ? 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-sm bg-[#b91c1c] text-white'
+          : 'px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-sm bg-gray-300 text-gray-800 hover:bg-gray-200';
+      });
+      if (tab === 'dashboard') {
+        document.getElementById('secondary-tab-section').classList.add('hidden');
+        setStep(1);
+      } else {
+        [1, 2, 3].forEach(s => document.getElementById(`step-${s}-section`).classList.add('hidden'));
+        document.getElementById('secondary-tab-section').classList.remove('hidden');
+        document.getElementById('secondary-tab-title').innerText = tab === 'financial' ? 'Financial Overview' : 'Additional Documents';
+        document.getElementById('secondary-tab-desc').innerText = tab === 'financial'
+          ? 'Summary of financial settlements and warranty recovery values for your active agreement.'
+          : 'Reference documents and guidelines shared by CNH for this warranty agreement.';
+      }
+    }
+
+    function toggleSection(bodyId, iconId) {
+      const body = document.getElementById(bodyId);
+      const icon = document.getElementById(iconId);
+      const isHidden = body.classList.toggle('hidden');
+      icon.innerText = isHidden ? '+' : '−';
+    }
+
+    function toggleYear(year) {
+      expandedYears[year] = !expandedYears[year];
+      renderBatchYears();
+    }
+
+    function renderBatchYears() {
+      const tbody = document.getElementById('batch-years-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      BATCH_YEARS.forEach(y => {
+        const hasBatches = y.batches && y.batches.length > 0;
+        const isOpen = !!expandedYears[y.year];
+        const tr = document.createElement('tr');
+        tr.className = 'bg-sky-50/70 hover:bg-sky-100/70 font-semibold text-gray-800';
+        tr.innerHTML = `
+          <td class="p-2 pl-4 text-left border-r border-gray-200">
+            ${hasBatches
+              ? `<button onclick="toggleYear('${y.year}')" class="inline-flex items-center gap-1.5 font-bold hover:text-[#b91c1c]"><span class="font-mono text-xs">${isOpen ? '−' : '+'}</span> ${y.year}</button>`
+              : `<span class="pl-4">${y.year}</span>`}
+          </td>
+          <td class="p-2 border-r border-gray-200 font-bold">${y.total}</td>
+          <td class="p-2 border-r border-gray-200 ${y.submitted > 0 ? 'text-[#b91c1c] font-bold underline cursor-pointer' : 'text-gray-500'}" ${y.submitted > 0 ? `onclick="openQueueFromChart('Submitted')"` : ''}>${y.submitted}</td>
+          <td class="p-2 border-r border-gray-200">${y.partial}</td>
+          <td class="p-2 border-r border-gray-200">${y.rejected}</td>
+          <td class="p-2 border-r border-gray-200 ${y.resubmitted > 0 ? 'text-[#b91c1c] font-bold underline cursor-pointer' : 'text-gray-500'}" ${y.resubmitted > 0 ? `onclick="openQueueFromChart('Resubmitted')"` : ''}>${y.resubmitted}</td>
+          <td class="p-2 border-r border-gray-200">${y.onHold}</td>
+          <td class="p-2 border-r border-gray-200">${y.accepted}</td>
+          <td class="p-2 border-r border-gray-200">${y.partialClosed}</td>
+          <td class="p-2 border-r border-gray-200">${y.rejectedClosed}</td>
+          <td class="p-2 border-r border-gray-200">${y.discarded}</td>
+          <td class="p-2">${y.settled}</td>
+        `;
+        tbody.appendChild(tr);
+
+        if (hasBatches && isOpen) {
+          y.batches.forEach(b => {
+            const btr = document.createElement('tr');
+            btr.className = 'bg-white hover:bg-gray-50 text-gray-600 text-[10px]';
+            btr.innerHTML = `
+              <td class="p-1.5 pl-9 text-left border-r border-gray-200 font-mono">${b.date}</td>
+              <td class="p-1.5 border-r border-gray-200 font-semibold">${b.total}</td>
+              <td class="p-1.5 border-r border-gray-200 ${b.submitted > 0 ? 'text-[#b91c1c] font-bold underline cursor-pointer' : ''}" ${b.submitted > 0 ? `onclick="openQueueFromChart('Submitted')"` : ''}>${b.submitted}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.partial}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.rejected}</td>
+              <td class="p-1.5 border-r border-gray-200 ${b.resubmitted > 0 ? 'text-[#b91c1c] font-bold underline cursor-pointer' : ''}" ${b.resubmitted > 0 ? `onclick="openQueueFromChart('Resubmitted')"` : ''}>${b.resubmitted}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.onHold}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.accepted}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.partialClosed}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.rejectedClosed}</td>
+              <td class="p-1.5 border-r border-gray-200">${b.discarded}</td>
+              <td class="p-1.5">${b.settled}</td>
+            `;
+            tbody.appendChild(btr);
+          });
+        }
+      });
+    }
+
+    function openQueueFromChart(queueName) {
+      document.getElementById('active-queue-badge').innerText = `Queue: ${queueName}`;
+      document.getElementById('persistent-filter').classList.remove('hidden');
+      setStep(2);
+      showToast(`Opened "${queueName}" queue in Claim Header Data.`);
+    }
+
+    function updateDashboardCountsUI() {
+      const sub = dashboardCounts.submitted;
+      const resub = dashboardCounts.resubmitted;
+      const total = sub + resub;
+      const svg = document.getElementById('chart-supplier-svg');
+      if (svg) {
+        if (total === 0) {
+          svg.innerHTML = `<circle cx="60" cy="60" r="52" fill="#e5e7eb" /><text x="60" y="64" text-anchor="middle" fill="#6b7280" font-size="11" font-weight="700">0</text>`;
+        } else if (sub > 0 && resub === 0) {
+          svg.innerHTML = `<circle cx="60" cy="60" r="52" fill="#005587" class="donut-seg" onclick="openQueueFromChart('Submitted')" /><text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" pointer-events="none">${sub}</text>`;
+        } else if (resub > 0 && sub === 0) {
+          svg.innerHTML = `<circle cx="60" cy="60" r="52" fill="#0093d0" class="donut-seg" onclick="openQueueFromChart('Resubmitted')" /><text x="60" y="64" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" pointer-events="none">${resub}</text>`;
+        } else {
+          svg.innerHTML = `
+            <path d="M60,60 L60,8 A52,52 0 1,1 60,112 Z" fill="#0093d0" stroke="#ffffff" stroke-width="1.5" class="donut-seg" onclick="openQueueFromChart('Resubmitted')" />
+            <path d="M60,60 L60,112 A52,52 0 1,1 60,8 Z" fill="#005587" stroke="#ffffff" stroke-width="1.5" class="donut-seg" onclick="openQueueFromChart('Submitted')" />
+            <text x="34" y="64" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" pointer-events="none">${sub}</text>
+            <text x="86" y="64" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" pointer-events="none">${resub}</text>
+          `;
+        }
+      }
+      const legSub = document.getElementById('legend-submitted');
+      if (legSub) legSub.innerText = sub;
+      const legResub = document.getElementById('legend-resubmitted');
+      if (legResub) legResub.innerText = resub;
+      const cnhRej = document.getElementById('chart-cnh-rejected');
+      if (cnhRej) cnhRej.textContent = dashboardCounts.rejected;
+      const cnhHold = document.getElementById('chart-cnh-onhold');
+      if (cnhHold) cnhHold.textContent = dashboardCounts.onHold;
+      const legPart = document.getElementById('legend-partial');
+      if (legPart) legPart.innerText = dashboardCounts.partial;
+      const legRej = document.getElementById('legend-rejected');
+      if (legRej) legRej.innerText = dashboardCounts.rejected;
+      const legHold = document.getElementById('legend-onhold');
+      if (legHold) legHold.innerText = dashboardCounts.onHold;
+      const legAcc = document.getElementById('legend-accepted');
+      if (legAcc) legAcc.innerText = dashboardCounts.accepted;
+    }
+
+    function syncYear2025FromCounts() {
+      const y2025 = BATCH_YEARS.find(y => y.year === '2025');
+      if (!y2025) return;
+      y2025.submitted = dashboardCounts.submitted;
+      y2025.resubmitted = dashboardCounts.resubmitted;
+      y2025.partial = dashboardCounts.partial;
+      y2025.rejected = Math.max(0, dashboardCounts.rejected - 5);
+      y2025.accepted = dashboardCounts.accepted;
+      y2025.onHold = Math.max(0, dashboardCounts.onHold - 58);
+      y2025.total = y2025.submitted + y2025.partial + y2025.rejected + y2025.resubmitted + y2025.onHold + y2025.accepted + y2025.partialClosed + y2025.rejectedClosed + y2025.discarded + y2025.settled;
+      if (y2025.batches && y2025.batches.length >= 2) {
+        y2025.batches[0].submitted = dashboardCounts.submitted;
+        y2025.batches[1].resubmitted = dashboardCounts.resubmitted;
+      }
+      renderBatchYears();
+    }
+
+    function renderHeaderTable() {
+      const tbody = document.getElementById('header-tbody');
+      if (!tbody) return;
+      const statusFilter = document.getElementById('filter-status')?.value || 'ALL';
+      const numFilter = (document.getElementById('filter-number')?.value || '').trim().toLowerCase();
+      const partFilter = (document.getElementById('filter-part')?.value || '').trim().toLowerCase();
+
+      const visibleClaims = headerClaims.filter(c => {
+        if (c.locked) return false;
+        if (statusFilter !== 'ALL' && c.status !== statusFilter) return false;
+        if (numFilter && !c.number.toLowerCase().includes(numFilter)) return false;
+        if (partFilter && !c.part.toLowerCase().includes(partFilter)) return false;
+        return true;
+      });
+
+      const clustersCount = headerClaims.filter(c => !c.locked && c.cluster).length;
+      const badge = document.getElementById('header-clusters-badge');
+      if (badge) badge.innerText = `${clustersCount} cluster(s) selected`;
+
+      tbody.innerHTML = '';
+      if (!visibleClaims.length) {
+        tbody.innerHTML = `<tr><td colspan="16" class="p-6 text-center text-gray-500 font-semibold">No open claims remaining in this queue. Answered claims have been forwarded to CNH for review.</td></tr>`;
+        return;
+      }
+
+      visibleClaims.forEach(c => {
+        const idx = c.id;
+        const hasDecision = c.action !== null;
+        const fieldsDisabled = !hasDecision || c.locked;
+        const pctDisabled = !hasDecision || c.action === 'accept' || c.action === 'reject' || c.locked;
+        const requiresText = (c.action === 'partial' || c.action === 'reject') && !c.locked;
+        const valApproved = hasDecision && c.pct !== '' ? (c.total * Number(c.pct)) / 100 : null;
+
+        const clusterOpts = CLUSTERS.map(cl =>
+          `<option value="${cl.code}" ${c.cluster === cl.code ? 'selected' : ''}>${cl.label}</option>`
+        ).join('');
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-gray-50';
+        tr.innerHTML = `
+          <td class="p-2 text-center"><input type="checkbox" class="rounded-sm accent-[#b91c1c]" /></td>
+          <td class="p-2 text-center font-bold text-[#b91c1c]">${c.days}</td>
+          <td class="p-2 font-mono font-bold text-gray-900">${c.number}</td>
+          <td class="p-2 text-[10px]"><div>${c.warrantyStart}</div><div class="text-gray-500">${c.prodDate}</div></td>
+          <td class="p-2 text-[10px]"><div>${c.plant}</div><div class="text-gray-500">${c.failureDate} • ${c.hours}</div></td>
+          <td class="p-2 text-[10px]"><div>${c.market}</div><div class="font-mono text-gray-700">${c.part}</div></td>
+          <td class="p-2 text-right font-mono font-semibold">${c.total.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+          <td class="p-2"><button onclick="openDealerModal('${c.number}')" class="text-[#b91c1c] hover:underline text-[10px] font-semibold">Show details</button></td>
+          <td class="p-2 text-center">
+            <div class="inline-flex items-center gap-1 bg-gray-100 border border-gray-300 rounded-sm p-0.5">
+              <button onclick="setHeaderDecision(${idx}, 'accept')" title="Accept"
+                class="w-6 h-6 rounded-sm font-bold ${c.action === 'accept' ? 'bg-green-700 text-white' : 'text-gray-500 hover:bg-green-100'}">✓</button>
+              <button onclick="setHeaderDecision(${idx}, 'partial')" title="Partially Accept"
+                class="w-6 h-6 rounded-sm font-bold ${c.action === 'partial' ? 'bg-emerald-700 text-white' : 'text-gray-500 hover:bg-emerald-100'}">%</button>
+              <button onclick="setHeaderDecision(${idx}, 'reject')" title="Reject"
+                class="w-6 h-6 rounded-sm font-bold ${c.action === 'reject' ? 'bg-[#b91c1c] text-white' : 'text-gray-500 hover:bg-red-100'}">✕</button>
+            </div>
+          </td>
+          <td class="p-2 text-center">
+            <input type="number" min="0" max="100" value="${c.pct}" ${pctDisabled ? 'disabled' : ''}
+              oninput="updateHeaderPct(${idx}, this.value)"
+              class="w-14 border rounded-sm px-1 py-1 text-center font-semibold ${pctDisabled ? 'field-locked' : 'border-gray-300 bg-white'}" />
+          </td>
+          <td class="p-2 text-right font-mono font-bold">${valApproved !== null ? valApproved.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}</td>
+          <td class="p-2">
+            <select ${fieldsDisabled ? 'disabled' : ''}
+              onchange="headerClaims[${idx}].cluster = this.value; renderHeaderTable();"
+              class="w-44 border rounded-sm px-1.5 py-1 text-[10px] ${fieldsDisabled ? 'field-locked' : (requiresText && !c.cluster ? 'field-unlocked-required' : 'border-gray-300 bg-white')}">
+              ${clusterOpts}
+            </select>
+          </td>
+          <td class="p-2">
+            <textarea rows="2" ${fieldsDisabled ? 'disabled' : ''}
+              onchange="headerClaims[${idx}].comment = this.value; renderHeaderTable();"
+              placeholder="${fieldsDisabled ? 'Locked — select ✓ / % / ✕' : (requiresText ? 'Required comment...' : 'Optional comment...')}"
+              class="w-40 border rounded-sm px-1.5 py-1 text-[10px] ${fieldsDisabled ? 'field-locked' : (requiresText && !c.comment.trim() ? 'field-unlocked-required' : 'border-gray-300 bg-white')}">${c.comment}</textarea>
+          </td>
+          <td class="p-2 text-center text-[10px] font-mono text-gray-600">${c.techDoc}</td>
+          <td class="p-2 text-center">
+            <button onclick="openUploadModal(${idx})" class="px-2 py-1 rounded-sm border border-gray-300 bg-white hover:bg-gray-100 text-[10px] font-semibold">
+              Upload (${c.docs.length})
+            </button>
+          </td>
+          <td class="p-2 text-center"><span class="px-2 py-0.5 rounded-sm bg-sky-100 text-sky-900 font-semibold text-[10px]">${c.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setHeaderDecision(idx, action) {
+      const c = headerClaims[idx];
+      if (!c || c.locked) return;
+      c.action = action;
+      if (action === 'accept') c.pct = 100;
+      if (action === 'reject') c.pct = 0;
+      if (action === 'partial' && (c.pct === '' || c.pct == 0 || c.pct == 100)) c.pct = 50;
+      renderHeaderTable();
+    }
+
+    function updateHeaderPct(idx, val) {
+      const c = headerClaims[idx];
+      if (!c || c.locked) return;
+      c.pct = Math.min(100, Math.max(0, Number(val) || 0));
+      renderHeaderTable();
+    }
+
+    function approveAllHeader() {
+      headerClaims.forEach(c => {
+        if (!c.locked) {
+          c.action = 'accept';
+          c.pct = 100;
+        }
+      });
+      renderHeaderTable();
+      showToast('All open claims marked as Accepted (100%).');
+    }
+
+    function cancelHeaderChanges() {
+      headerClaims = createInitialHeaderClaims();
+      document.getElementById('header-feedback-status').innerText = 'Header changes canceled.';
+      renderHeaderTable();
+    }
+
+    function clearFilters() {
+      const s = document.getElementById('filter-status');
+      const n = document.getElementById('filter-number');
+      const p = document.getElementById('filter-part');
+      if (s) s.value = 'ALL';
+      if (n) n.value = '';
+      if (p) p.value = '';
+      renderHeaderTable();
+    }
+
+    function renderStep3ClaimsList() {
+      const tbody = document.getElementById('step3-claims-list');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      step3Claims.forEach((c, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-gray-50';
+        tr.innerHTML = `
+          <td class="p-2.5 text-center">
+            <input type="checkbox" ${c.selected ? 'checked' : ''} onchange="step3Claims[${idx}].selected = this.checked;" class="accent-[#b91c1c]" />
+          </td>
+          <td class="p-2.5 font-mono font-bold text-gray-900">${c.number}</td>
+          <td class="p-2.5">${c.plant} (${c.market})</td>
+          <td class="p-2.5 font-mono">${c.part}</td>
+          <td class="p-2.5 text-right font-mono font-semibold">${c.total.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+          <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-sm bg-sky-100 text-sky-900 font-semibold text-[10px]">${c.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openStep3B() {
+      const sel = step3Claims.find(c => c.selected) || step3Claims[0];
+      if (!sel) {
+        showToast('Please select a claim first.');
+        return;
+      }
+      document.getElementById('detail-claim-num').innerText = sel.number;
+      document.getElementById('detail-plant-label').innerText = `${sel.plant} / ${sel.market}`;
+      document.getElementById('detail-part-label').innerText = sel.part;
+      document.getElementById('step-3a-view').classList.add('hidden');
+      document.getElementById('step-3b-view').classList.remove('hidden');
+      document.getElementById('step-instruction-text').innerHTML = STEP_3B_INSTRUCTION;
+      document.getElementById('portal-breadcrumb').innerHTML =
+        `<button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Home</button><span>/</span><button onclick="setStep(2)" class="hover:text-[#b91c1c] hover:underline">Claim Header Data</button><span>/</span><button onclick="backToStep3A()" class="hover:text-[#b91c1c] hover:underline">Select Claim (Step 3A)</button><span>/</span><span class="text-gray-800 font-semibold">Claim Detail Data</span>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Opened line items for Claim ${sel.number}.`);
+    }
+
+    function backToStep3A() {
+      document.getElementById('step-3b-view').classList.add('hidden');
+      document.getElementById('step-3a-view').classList.remove('hidden');
+      document.getElementById('step-instruction-text').innerHTML = STEP_INSTRUCTIONS[3];
+      document.getElementById('portal-breadcrumb').innerHTML =
+        `<button onclick="setStep(1)" class="hover:text-[#b91c1c] hover:underline">Home</button><span>/</span><button onclick="setStep(2)" class="hover:text-[#b91c1c] hover:underline">Claim Header Data</button><span>/</span><span class="text-gray-800 font-semibold">Select Claim (Step 3A)</span>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDetailTable() {
+      const tbody = document.getElementById('detail-tbody');
+      tbody.innerHTML = '';
+
+      detailItems.forEach((item, idx) => {
+        const hasDecision = item.action !== null;
+        const fieldsDisabled = !hasDecision || item.locked;
+        const pctDisabled = !hasDecision || item.action === 'accept' || item.action === 'reject' || item.locked;
+        const requiresText = (item.action === 'partial' || item.action === 'reject') && !item.locked;
+        const val = hasDecision && item.pct !== '' ? (item.amount * Number(item.pct)) / 100 : 0;
+
+        const clusterOpts = CLUSTERS.map(cl =>
+          `<option value="${cl.code}" ${item.cluster === cl.code ? 'selected' : ''}>${cl.label}</option>`
+        ).join('');
+
+        const tr = document.createElement('tr');
+        tr.className = item.locked ? 'bg-red-50/40' : 'hover:bg-gray-50';
+        tr.innerHTML = `
+          <td class="p-2 font-bold">${item.pos}</td>
+          <td class="p-2">${item.desc}</td>
+          <td class="p-2 text-right font-mono">${item.qty}</td>
+          <td class="p-2 text-right font-mono font-semibold">${item.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+          <td class="p-2 text-right font-mono text-gray-600">${item.lastCost.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+          <td class="p-2 text-center font-semibold">USD</td>
+          <td class="p-2 text-center">
+            <div class="inline-flex items-center gap-1 bg-gray-100 border border-gray-300 rounded-sm p-0.5">
+              <button ${item.locked ? 'disabled' : ''} onclick="setDetailDecision(${idx}, 'accept')" title="Accept"
+                class="w-6 h-6 rounded-sm font-bold ${item.action === 'accept' ? 'bg-green-700 text-white' : 'text-gray-500 hover:bg-green-100'}">✓</button>
+              <button ${item.locked ? 'disabled' : ''} onclick="setDetailDecision(${idx}, 'partial')" title="Partially Accept"
+                class="w-6 h-6 rounded-sm font-bold ${item.action === 'partial' ? 'bg-emerald-700 text-white' : 'text-gray-500 hover:bg-emerald-100'}">%</button>
+              <button ${item.locked ? 'disabled' : ''} onclick="setDetailDecision(${idx}, 'reject')" title="Reject"
+                class="w-6 h-6 rounded-sm font-bold ${item.action === 'reject' ? 'bg-[#b91c1c] text-white' : 'text-gray-500 hover:bg-red-100'}">✕</button>
+            </div>
+          </td>
+          <td class="p-2 text-center">
+            <input type="number" min="0" max="100" value="${item.pct}" ${pctDisabled ? 'disabled' : ''}
+              title="${pctDisabled ? 'Select Partially Accept (%) to edit percentage' : 'Enter approved percentage'}"
+              oninput="updateDetailPct(${idx}, this.value)"
+              class="w-14 border rounded-sm px-1 py-1 text-center font-semibold ${pctDisabled ? 'field-locked' : 'border-gray-300 bg-white'}" />
+          </td>
+          <td class="p-2 text-right font-mono font-bold">
+            ${hasDecision ? val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}
+          </td>
+          <td class="p-2">
+            <select ${fieldsDisabled ? 'disabled' : ''}
+              title="${fieldsDisabled ? 'Select a decision (✓, %, or ✕) first to unlock' : 'Select feedback cluster'}"
+              onchange="detailItems[${idx}].cluster = this.value; renderDetailTable();"
+              class="w-48 border rounded-sm px-1.5 py-1 text-[10px] ${fieldsDisabled ? 'field-locked' : (requiresText && !item.cluster ? 'field-unlocked-required' : 'border-gray-300 bg-white')}">
+              ${clusterOpts}
+            </select>
+          </td>
+          <td class="p-2">
+            <textarea rows="2" ${fieldsDisabled ? 'disabled' : ''}
+              title="${fieldsDisabled ? 'Select a decision (✓, %, or ✕) first to unlock' : 'Enter your comment'}"
+              onchange="detailItems[${idx}].comment = this.value; renderDetailTable();"
+              placeholder="${fieldsDisabled ? 'Locked — select ✓ / % / ✕' : (requiresText ? 'Required comment...' : 'Optional comment...')}"
+              class="w-40 border rounded-sm px-1.5 py-1 text-[10px] ${fieldsDisabled ? 'field-locked' : (requiresText && !item.comment.trim() ? 'field-unlocked-required' : 'border-gray-300 bg-white')}">${item.comment}</textarea>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function setDetailDecision(idx, action) {
+      const item = detailItems[idx];
+      if (item.locked) return;
+      item.action = action;
+      if (action === 'accept') item.pct = 100;
+      if (action === 'reject') item.pct = 0;
+      if (action === 'partial' && (item.pct === '' || item.pct == 0 || item.pct == 100)) item.pct = 50;
+      renderDetailTable();
+    }
+
+    function updateDetailPct(idx, val) {
+      detailItems[idx].pct = Math.min(100, Math.max(0, Number(val) || 0));
+      renderDetailTable();
+    }
+
+    function applyMassPartial() {
+      detailItems.forEach(item => {
+        if (!item.locked) {
+          item.action = 'partial';
+          item.pct = 50;
+        }
+      });
+      renderDetailTable();
+      showToast('Mass Entry applied: 50% Partially Accepted on all open items.');
+    }
+
+    function cancelDetailChanges() {
+      detailItems = createInitialDetailItems();
+      document.getElementById('detail-feedback-status').innerText = 'Detail changes canceled.';
+      renderDetailTable();
+    }
+
+    function downloadDetailExcel() {
+      const lines = ['Position,Description,Qty,Amount_USD,Last_Negotiated_Cost,Currency,Decision,Pct,Cluster,Comment'];
+      detailItems.forEach(i => {
+        lines.push(`"${i.pos}","${i.desc}",${i.qty},${i.amount},${i.lastCost},USD,${i.action || ''},${i.pct || ''},${i.cluster || ''},"${i.comment || ''}"`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Claim_Detail_Data.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV export downloaded.');
+    }
+
+    function requestSave(mode) {
+      if (mode === 'header') {
+        const docWithoutFeedback = headerClaims.some(c => c.docs.length > 0 && c.action === null && !c.locked);
+        if (docWithoutFeedback) {
+          document.getElementById('no-feedback-upload-alert').classList.remove('hidden');
+        }
+        const pending = headerClaims.filter(c => c.action !== null && !c.locked);
+        if (!pending.length) {
+          showToast('Please select a decision (✓, %, or ✕) on at least one claim before saving.');
+          return;
+        }
+        for (const c of pending) {
+          if ((c.action === 'partial' || c.action === 'reject') && (!c.cluster || !c.comment.trim())) {
+            showToast(`Claim ${c.number}: please select a Feedback Cluster and enter a Conversation comment.`);
+            return;
+          }
+        }
+      } else {
+        const pending = detailItems.filter(i => i.action !== null && !i.locked);
+        if (!pending.length) {
+          showToast('Please select a decision (✓, %, or ✕) on at least one line item before saving.');
+          return;
+        }
+        for (const i of pending) {
+          if ((i.action === 'partial' || i.action === 'reject') && (!i.cluster || !i.comment.trim())) {
+            showToast(`Line item ${i.pos}: please select a Feedback Cluster and enter a Conversation comment.`);
+            return;
+          }
+        }
+      }
+      pendingSaveMode = mode;
+      openModal('confirm-modal');
+    }
+
+    function executeSave() {
+      closeModal('confirm-modal');
+      const hist = document.getElementById('conversation-history-list');
+      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      let movedCount = 0;
+
+      if (pendingSaveMode === 'header') {
+        headerClaims.forEach(c => {
+          if (c.action !== null && !c.locked) {
+            c.locked = true;
+            c.valueApproved = (c.total * Number(c.pct)) / 100;
+            c.status = c.action === 'accept' ? 'Accepted' : (c.action === 'partial' ? 'Partially accepted' : 'Rejected');
+            movedCount++;
+            dashboardCounts.resubmitted = Math.max(0, dashboardCounts.resubmitted - 1);
+            if (c.action === 'partial') dashboardCounts.partial++;
+            else if (c.action === 'reject') dashboardCounts.rejected++;
+            else dashboardCounts.accepted++;
+
+            hist.insertAdjacentHTML('afterbegin', `
+              <div class="p-2.5 bg-red-50/60 border border-red-200 rounded-sm flex flex-wrap justify-between gap-2">
+                <span><strong>Supplier (ET0184A):</strong> Claim ${c.number} saved as <strong>${c.status}</strong> (${c.pct}%) and forwarded to CNH Analyst for review.</span>
+                <span class="font-mono text-[10px] text-gray-500">${stamp}</span>
+              </div>
+            `);
+          }
+        });
+        document.getElementById('header-feedback-status').innerText = `${movedCount} claim(s) forwarded to CNH review.`;
+        document.getElementById('cnh-forwarded-alert').classList.remove('hidden');
+        document.getElementById('go-step-3-banner-btn').classList.remove('hidden');
+        document.getElementById('cnh-forwarded-desc').innerHTML = `<strong>${movedCount}</strong> answered claim(s) have been forwarded to the CNH Analyst for review. Click the button on the right to continue to <strong>Step 3: Item-by-Item Analysis</strong>.`;
+        updateDashboardCountsUI();
+        syncYear2025FromCounts();
+        renderHeaderTable();
+        showToast(`${movedCount} claim(s) saved and forwarded to CNH review.`);
+      } else {
+        let hasAccept = false, hasReject = false, hasPartial = false;
+        detailItems.forEach(i => {
+          if (i.action !== null && !i.locked) {
+            i.locked = true;
+            if (i.action === 'accept') hasAccept = true;
+            if (i.action === 'reject') hasReject = true;
+            if (i.action === 'partial') hasPartial = true;
+          }
+        });
+        const finalStatus = (hasPartial || (hasAccept && hasReject))
+          ? 'Partially accepted'
+          : (hasAccept ? 'Accepted' : 'Rejected');
+        const selClaim = step3Claims.find(c => c.selected) || step3Claims[0];
+        if (selClaim) {
+          const prevStatus = selClaim.status;
+          selClaim.status = finalStatus;
+          if (prevStatus === 'Submitted') {
+            dashboardCounts.submitted = Math.max(0, dashboardCounts.submitted - 1);
+          } else if (prevStatus === 'Resubmitted') {
+            dashboardCounts.resubmitted = Math.max(0, dashboardCounts.resubmitted - 1);
+          }
+        }
+        if (finalStatus === 'Partially accepted') dashboardCounts.partial++;
+        else if (finalStatus === 'Rejected') dashboardCounts.rejected++;
+        else dashboardCounts.accepted++;
+
+        document.getElementById('detail-feedback-status').innerText = `Saved — Claim status updated to ${finalStatus} and forwarded to CNH.`;
+        document.getElementById('cnh-forwarded-alert').classList.add('hidden');
+        document.getElementById('dashboard-results-banner').classList.remove('hidden');
+        updateDashboardCountsUI();
+        syncYear2025FromCounts();
+        renderStep3ClaimsList();
+        renderDetailTable();
+        setStep(1);
+        showToast(`Claim saved as "${finalStatus}". View the updated Dashboard below.`);
+      }
+    }
+
+    function openDealerModal(claimNum) {
+      document.getElementById('dm-claim').innerText = claimNum;
+      openModal('dealer-modal');
+    }
+
+    function openUploadModal(idx) {
+      activeUploadIdx = idx;
+      const c = headerClaims[idx];
+      document.getElementById('up-claim-label').innerText = c.number;
+      renderUploadOverview();
+      openModal('upload-modal');
+    }
+
+    function renderUploadOverview() {
+      const docs = headerClaims[activeUploadIdx].docs;
+      const el = document.getElementById('up-overview-list');
+      if (!docs.length) {
+        el.innerText = 'No documents attached to this claim yet.';
+        return;
+      }
+      el.innerHTML = docs.map(d => `<div class="py-1 border-b border-gray-100 last:border-0"><strong>${d.title}</strong> — <span class="font-mono">${d.file}</span> (${d.comment})</div>`).join('');
+    }
+
+    function confirmUploadDoc() {
+      const c = headerClaims[activeUploadIdx];
+      const title = document.getElementById('up-title').value.trim() || 'DOCUMENT';
+      const comment = document.getElementById('up-comment').value.trim() || '-';
+      const file = document.getElementById('up-file').value.trim() || 'file.pdf';
+      c.docs.push({ title, comment, file });
+      renderUploadOverview();
+      renderHeaderTable();
+      closeModal('upload-modal');
+
+      if (c.action === null) {
+        document.getElementById('no-feedback-upload-alert').classList.remove('hidden');
+        showToast('Warning: File attached WITHOUT a feedback decision!');
+      } else {
+        showToast('Document uploaded successfully.');
+      }
+    }
+
+    function restartTraining() {
+      headerClaims = createInitialHeaderClaims();
+      step3Claims = createStep3Claims();
+      detailItems = createInitialDetailItems();
+      dashboardCounts = {
+        submitted: 3,
+        partial: 0,
+        rejected: 5,
+        resubmitted: 3,
+        onHold: 58,
+        accepted: 0,
+        partialClosed: 7,
+        rejectedClosed: 979,
+        discarded: 0,
+        settled: 61
+      };
+      document.getElementById('no-feedback-upload-alert').classList.add('hidden');
+      document.getElementById('cnh-forwarded-alert').classList.add('hidden');
+      document.getElementById('dashboard-results-banner').classList.add('hidden');
+      document.getElementById('persistent-filter').classList.add('hidden');
+      document.getElementById('header-feedback-status').innerText = '';
+      document.getElementById('detail-feedback-status').innerText = '';
+      document.getElementById('go-step-3-banner-btn').classList.remove('hidden');
+      updateDashboardCountsUI();
+      syncYear2025FromCounts();
+      clearFilters();
+      renderStep3ClaimsList();
+      renderDetailTable();
+      document.getElementById('portal-workspace').classList.add('hidden');
+      document.getElementById('completion-section').classList.add('hidden');
+      document.getElementById('intro-section').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Training reset to the beginning.');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBatchYears();
+      updateDashboardCountsUI();
+      renderHeaderTable();
+      renderStep3ClaimsList();
+      renderDetailTable();
+    });
+  </script>
+</body>
+</html>
